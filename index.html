@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaterPrep - Water Operator Exam Prep App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .visible {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // Simple state management
+        let state = {
+            screen: 'landing',
+            currentQuestion: 0,
+            score: 0,
+            selectedAnswer: null,
+            showExplanation: false,
+            email: '',
+            signupType: null
+        };
+
+        const questions = [
+            {
+                id: 1,
+                question: "In the activated sludge process, what is the primary purpose of the aeration basin?",
+                options: [
+                    "Remove grit and sand from incoming wastewater",
+                    "Provide oxygen to microorganisms that decompose organic matter",
+                    "Separate solids from liquids through settling",
+                    "Disinfect treated effluent before discharge"
+                ],
+                correctAnswer: 1,
+                explanation: "The aeration basin supplies dissolved oxygen to aerobic microorganisms. These microbes consume organic matter in the wastewater, reducing BOD (biochemical oxygen demand). Without adequate aeration, treatment fails and water quality suffers."
+            },
+            {
+                id: 2,
+                question: "What does BOD (Biochemical Oxygen Demand) measure?",
+                options: [
+                    "The total amount of oxygen in the water",
+                    "The amount of organic matter that can be decomposed by microorganisms",
+                    "The pressure of oxygen dissolved in wastewater",
+                    "The rate at which oxygen diffuses into the aeration basin"
+                ],
+                correctAnswer: 1,
+                explanation: "BOD measures the mass of oxygen required by microorganisms to decompose organic matter in wastewater over 5 days at 20°C. Higher BOD indicates more organic pollution. Typical raw sewage has BOD of 200-300 mg/L."
+            },
+            {
+                id: 3,
+                question: "Calculate the flow rate through a channel if 180,000 gallons pass through in 30 minutes.",
+                options: ["3,000 GPM", "5,400 GPM", "6,000 GPM", "10,800 GPM"],
+                correctAnswer: 2,
+                explanation: "Flow rate (GPM) = Total gallons ÷ Time in minutes. Flow = 180,000 gal ÷ 30 min = 6,000 GPM. This calculation is essential for monitoring treatment plant hydraulic capacity."
+            },
+            {
+                id: 4,
+                question: "What is the primary purpose of the primary clarifier (settling tank)?",
+                options: [
+                    "To provide oxygen for biological treatment",
+                    "To remove grit and settle out easily settleable solids",
+                    "To disinfect the wastewater with chlorine",
+                    "To increase the pH of the wastewater"
+                ],
+                correctAnswer: 1,
+                explanation: "The primary clarifier removes suspended solids and organic matter by gravity settling. Solids settle to form sludge while grease floats. Typically removes 50-65% of suspended solids and 25-40% of BOD."
+            },
+            {
+                id: 5,
+                question: "In chlorination, what is the main reason for applying chlorine to treated wastewater?",
+                options: [
+                    "To increase the oxygen content of the water",
+                    "To disinfect the water and kill pathogens",
+                    "To adjust the pH of treated effluent",
+                    "To remove remaining suspended solids"
+                ],
+                correctAnswer: 1,
+                explanation: "Chlorination is the disinfection step that kills harmful bacteria, viruses, and protozoa before discharge. Free chlorine residual (typically 0.5-1.0 mg/L) must be maintained to prevent regrowth."
+            },
+            {
+                id: 6,
+                question: "What does a return activated sludge (RAS) pump do?",
+                options: [
+                    "Removes treated wastewater from the system",
+                    "Returns settled microorganisms from the clarifier back to the aeration basin to maintain biomass",
+                    "Pumps raw wastewater to the treatment plant",
+                    "Disposes of excess sludge to a landfill"
+                ],
+                correctAnswer: 1,
+                explanation: "RAS pumps recirculate settled activated sludge from the secondary clarifier back to the aeration basin. This maintains the mixed liquor suspended solids (MLSS) concentration needed for effective treatment."
+            },
+            {
+                id: 7,
+                question: "A tank is 40 feet long, 30 feet wide, and contains water 8 feet deep. What is the volume in gallons? (1 cubic foot = 7.48 gallons)",
+                options: ["8,976 gallons", "59,520 gallons", "71,808 gallons", "119,680 gallons"],
+                correctAnswer: 2,
+                explanation: "Volume = Length × Width × Depth = 40 ft × 30 ft × 8 ft = 9,600 cubic feet. In gallons: 9,600 cu ft × 7.48 gal/cu ft = 71,808 gallons."
+            },
+            {
+                id: 8,
+                question: "What is the main purpose of sludge digestion?",
+                options: [
+                    "To increase the volume of sludge for disposal",
+                    "To stabilize organic matter and reduce volume, pathogens, and odor",
+                    "To increase the nitrogen content of sludge",
+                    "To remove grit from wastewater treatment"
+                ],
+                correctAnswer: 1,
+                explanation: "Anaerobic digestion stabilizes sludge by converting organic matter to biogas (methane and CO2). This reduces sludge volume by 40-50%, kills pathogens, and reduces odors. Biogas can be used for energy."
+            },
+            {
+                id: 9,
+                question: "According to California regulations, which is NOT a primary responsibility of a Grade 1 operator?",
+                options: [
+                    "Monitoring and maintaining treatment processes",
+                    "Maintaining safety protocols and equipment",
+                    "Designing new treatment plants from scratch",
+                    "Keeping operational records and logs"
+                ],
+                correctAnswer: 2,
+                explanation: "Grade 1 operators manage day-to-day operations, safety, and record-keeping. Designing plants is an engineering responsibility. Operators follow designs and procedures established by engineers."
+            },
+            {
+                id: 10,
+                question: "What is the purpose of the secondary clarifier in activated sludge?",
+                options: [
+                    "To provide aeration for microorganisms",
+                    "To separate settled sludge from treated water and allow discharge",
+                    "To add chlorine for disinfection",
+                    "To remove grit from incoming wastewater"
+                ],
+                correctAnswer: 1,
+                explanation: "The secondary clarifier removes microorganisms from treated water by settling. Clarified effluent goes to disinfection, while settled sludge returns to aeration as RAS or is removed as waste."
+            }
+        ];
+
+        function showScreen(screenName) {
+            state.screen = screenName;
+            render();
+        }
+
+        function handleAnswerClick(index) {
+            state.selectedAnswer = index;
+            const isCorrect = index === questions[state.currentQuestion].correctAnswer;
+            if (isCorrect) state.score += 1;
+            state.showExplanation = true;
+            render();
+        }
+
+        function handleNext() {
+            if (state.currentQuestion < questions.length - 1) {
+                state.currentQuestion += 1;
+                state.selectedAnswer = null;
+                state.showExplanation = false;
+            } else {
+                showScreen('results');
+            }
+            render();
+        }
+
+        function resetQuiz() {
+            state.currentQuestion = 0;
+            state.score = 0;
+            state.selectedAnswer = null;
+            state.showExplanation = false;
+            state.email = '';
+            showScreen('landing');
+        }
+
+        function handleSignup(type) {
+            const email = state.email;
+            if (!email) {
+                alert('Please enter an email address');
+                return;
+            }
+
+            // In production, you'd call Stripe or Mailchimp here
+            console.log(`Signup: ${type}, Email: ${email}`);
+
+            // For now, just show a success message
+            alert(`Thanks for signing up for ${type}!\n\nEmail: ${email}\n\nIn the real app, this would process payment or add you to the waitlist.`);
+
+            resetQuiz();
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+
+            if (state.screen === 'landing') {
+                app.innerHTML = renderLanding();
+            } else if (state.screen === 'quiz') {
+                app.innerHTML = renderQuiz();
+            } else if (state.screen === 'results') {
+                app.innerHTML = renderResults();
+            } else if (state.screen === 'signup') {
+                app.innerHTML = renderSignup();
+            }
+
+            // Attach event listeners
+            attachEventListeners();
+        }
+
+        function renderLanding() {
+            return `
+            <div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100">
+                <nav class="bg-white shadow-sm">
+                    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+                        <div class="text-2xl font-bold text-blue-600">WaterPrep</div>
+                        <div class="text-sm text-gray-600">California Wastewater Grade 1</div>
+                    </div>
+                </nav>
+
+                <div class="max-w-6xl mx-auto px-4 py-16">
+                    <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                        <div>
+                            <h1 class="text-5xl font-bold text-gray-900 mb-6">Pass Your Water Certification Exam on the First Try</h1>
+                            <p class="text-xl text-gray-700 mb-8">Practice with real exam questions. Get instant explanations. Study on your phone, anytime.</p>
+                            <button onclick="showScreen('quiz')" class="inline-flex items-center bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition text-lg gap-2">
+                                Try the Demo →
+                            </button>
+                            <p class="text-gray-600 mt-4 text-sm">Take a 10-question sample quiz. No signup required.</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-8">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-6">Why Current Tools Fall Short</h2>
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="flex gap-3">
+                                    <span class="text-red-500 flex-shrink-0 mt-1">✕</span>
+                                    <span><strong>Expensive:</strong> $60–$400 for outdated software</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span class="text-red-500 flex-shrink-0 mt-1">✕</span>
+                                    <span><strong>Fragmented:</strong> Scattered materials, inconsistent formats</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span class="text-red-500 flex-shrink-0 mt-1">✕</span>
+                                    <span><strong>Poor UX:</strong> No mobile apps, clunky interfaces</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span class="text-red-500 flex-shrink-0 mt-1">✕</span>
+                                    <span><strong>No Feedback:</strong> Questions without explanations</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-12 mb-20">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">How WaterPrep Works</h2>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="text-center">
+                                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl font-bold text-blue-600">1</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">Real Exam Questions</h3>
+                                <p class="text-gray-600">Practice questions aligned to California certification exam topics</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl font-bold text-blue-600">2</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">Instant Explanations</h3>
+                                <p class="text-gray-600">AI tutor explains every answer so you truly understand the material</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl font-bold text-blue-600">3</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">Mobile First</h3>
+                                <p class="text-gray-600">Study on your schedule, on your phone or computer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 text-white rounded-lg shadow-lg p-12 mb-20">
+                        <h2 class="text-3xl font-bold mb-8 text-center">Simple Pricing</h2>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="border border-gray-700 rounded-lg p-8">
+                                <h3 class="text-2xl font-bold mb-4">Free Tier</h3>
+                                <p class="text-4xl font-bold mb-6">$0</p>
+                                <ul class="space-y-3 text-gray-300">
+                                    <li>✓ 5 practice questions/day</li>
+                                    <li>✓ Basic flashcards</li>
+                                    <li>✓ Study tracking</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-600 rounded-lg p-8 border-2 border-blue-400">
+                                <div class="text-sm font-semibold mb-2 text-blue-100">MOST POPULAR</div>
+                                <h3 class="text-2xl font-bold mb-4">Pro Tier</h3>
+                                <p class="text-4xl font-bold mb-2">$12.99<span class="text-lg text-gray-200">/month</span></p>
+                                <p class="text-blue-100 mb-6">Pre-launch: $9.99/month</p>
+                                <ul class="space-y-3 text-gray-100 text-sm">
+                                    <li>✓ Unlimited practice questions</li>
+                                    <li>✓ Full exam simulations</li>
+                                    <li>✓ AI tutor explanations</li>
+                                    <li>✓ Progress tracking & weak areas</li>
+                                    <li>✓ Multiple certifications</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-20">
+                        <p class="text-gray-700 mb-6 text-lg">Ready to pass your exam?</p>
+                        <button onclick="showScreen('quiz')" class="inline-flex items-center bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition text-lg gap-2">
+                            Try 10-Question Demo →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 text-gray-400 py-8">
+                    <div class="max-w-6xl mx-auto px-4 text-center">
+                        <p>© 2026 WaterPrep. Helping operators pass certification exams.</p>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderQuiz() {
+            const q = questions[state.currentQuestion];
+            const isAnswered = state.selectedAnswer !== null;
+            const isCorrect = isAnswered && state.selectedAnswer === q.correctAnswer;
+            const progress = ((state.currentQuestion + 1) / questions.length) * 100;
+
+            let html = `
+            <div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-8">
+                <div class="max-w-2xl mx-auto px-4">
+                    <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-semibold text-gray-600">Question ${state.currentQuestion + 1} of ${questions.length}</span>
+                            <button onclick="resetQuiz()" class="text-sm text-gray-600 hover:text-gray-900">Exit</button>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full transition-all" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-8">${q.question}</h2>
+
+                        <div class="space-y-3 mb-8">
+            `;
+
+            q.options.forEach((option, index) => {
+                let btnClass = 'border-gray-300 hover:border-blue-400 hover:bg-blue-50 cursor-pointer';
+                if (isAnswered) {
+                    if (state.selectedAnswer === index) {
+                        btnClass = isCorrect ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50';
+                    } else if (index === q.correctAnswer) {
+                        btnClass = 'border-green-500 bg-green-50';
+                    } else {
+                        btnClass = 'border-gray-300 opacity-50';
+                    }
+                }
+
+                let circleClass = 'border-gray-400';
+                let circleContent = '';
+                if (isAnswered) {
+                    if (state.selectedAnswer === index) {
+                        circleClass = isCorrect ? 'border-green-500 bg-green-500' : 'border-red-500 bg-red-500';
+                        circleContent = isCorrect ? '✓' : '✕';
+                    } else if (index === q.correctAnswer) {
+                        circleClass = 'border-green-500 bg-green-500';
+                        circleContent = '✓';
+                    }
+                }
+
+                html += `
+                    <button onclick="handleAnswerClick(${index})" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-4 rounded-lg border-2 transition ${btnClass}" ${isAnswered ? 'style="cursor: default;"' : ''}>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-white font-bold ${circleClass}">
+                                ${circleContent}
+                            </div>
+                            <span class="font-medium text-gray-900">${option}</span>
+                        </div>
+                    </button>
+                `;
+            });
+
+            html += `
+                        </div>
+            `;
+
+            if (state.showExplanation) {
+                const explainClass = isCorrect ? 'bg-green-50 border-green-500' : 'bg-blue-50 border-blue-500';
+                const explainTextClass = isCorrect ? 'text-green-900 text-green-800' : 'text-blue-900 text-blue-800';
+                const icon = isCorrect ? '✓' : 'ℹ';
+
+                html += `
+                    <div class="p-4 rounded-lg border-l-4 mb-6 ${explainClass}">
+                        <div class="flex gap-3">
+                            <div class="flex-shrink-0 mt-0.5 text-lg">
+                                ${icon}
+                            </div>
+                            <div>
+                                <p class="font-semibold mb-2 ${explainTextClass.split(' ')[0]}">${isCorrect ? 'Correct!' : "Here's why:"}</p>
+                                <p class="text-sm ${explainTextClass.split(' ')[1]}">${q.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (isAnswered) {
+                const btnText = state.currentQuestion === questions.length - 1 ? 'See Results' : 'Next Question';
+                html += `
+                    <button onclick="handleNext()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        ${btnText}
+                    </button>
+                `;
+            }
+
+            html += `
+                    </div>
+                </div>
+            </div>
+            `;
+
+            return html;
+        }
+
+        function renderResults() {
+            const percentage = Math.round((state.score / questions.length) * 100);
+            const passed = percentage >= 70;
+            const icon = passed ? '✓' : 'ℹ';
+            const bgClass = passed ? 'bg-green-100' : 'bg-blue-100';
+            const iconClass = passed ? 'text-green-600' : 'text-blue-600';
+
+            return `
+            <div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-8">
+                <div class="max-w-2xl mx-auto px-4">
+                    <div class="bg-white rounded-lg shadow-lg p-12 text-center">
+                        <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${bgClass}">
+                            <span class="text-4xl ${iconClass}">${icon}</span>
+                        </div>
+
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">You Scored ${state.score}/${questions.length}</h2>
+                        <p class="text-5xl font-bold text-blue-600 mb-6">${percentage}%</p>
+
+                        <p class="text-lg mb-8 ${passed ? 'text-green-700' : 'text-gray-700'}">
+                            ${passed
+                                ? '🎉 Great job! You\'re on track to pass. The Pro tier includes thousands of practice questions.'
+                                : 'Good effort! The Pro tier provides unlimited practice and detailed explanations.'}
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-4 mb-10 py-8 border-t border-b border-gray-200">
+                            <div>
+                                <p class="text-gray-600 text-sm">Correct Answers</p>
+                                <p class="text-2xl font-bold text-gray-900">${state.score}/${questions.length}</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Topics Covered</p>
+                                <p class="text-2xl font-bold text-gray-900">10/15</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <button onclick="showScreen('signup')" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition text-lg">
+                                Get Unlimited Practice
+                            </button>
+                            <button onclick="resetQuiz()" class="w-full bg-gray-200 text-gray-900 py-4 rounded-lg font-semibold hover:bg-gray-300 transition">
+                                Try Another Demo
+                            </button>
+                        </div>
+
+                        <p class="text-gray-600 text-sm mt-6">The full version includes hundreds of questions across all California operator certifications.</p>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderSignup() {
+            return `
+            <div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-8">
+                <div class="max-w-2xl mx-auto px-4">
+                    <div class="bg-white rounded-lg shadow-lg p-12">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2 text-center">Ready to Pass Your Exam?</h2>
+                        <p class="text-gray-600 text-center mb-8">Join thousands of operators preparing for certification</p>
+
+                        <div class="mb-8">
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Email Address</label>
+                            <input
+                                type="email"
+                                id="emailInput"
+                                placeholder="you@example.com"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                            />
+                        </div>
+
+                        <div class="space-y-4">
+                            <button onclick="handleEmailInput(); handleSignup('7-day-free-trial')" class="w-full py-4 rounded-lg font-semibold text-lg transition bg-blue-600 text-white hover:bg-blue-700">
+                                Start 7-Day Free Trial
+                            </button>
+                            <button onclick="handleEmailInput(); handleSignup('free-beta')" class="w-full py-4 rounded-lg font-semibold text-lg transition border-2 border-blue-600 text-blue-600 hover:bg-blue-50">
+                                Join Free Beta
+                            </button>
+                        </div>
+
+                        <p class="text-gray-600 text-sm text-center mt-8">
+                            Free trial includes unlimited practice questions, explanations, and progress tracking for 7 days.<br/>
+                            <span class="text-xs">After trial: $9.99/month (limited-time pre-launch price)</span>
+                        </p>
+
+                        <button onclick="showScreen('results')" class="w-full mt-6 text-gray-600 hover:text-gray-900 text-sm font-semibold">
+                            Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function handleEmailInput() {
+            const emailInput = document.getElementById('emailInput');
+            if (emailInput) {
+                state.email = emailInput.value;
+            }
+        }
+
+        function attachEventListeners() {
+            const emailInput = document.getElementById('emailInput');
+            if (emailInput) {
+                emailInput.addEventListener('input', (e) => {
+                    state.email = e.target.value;
+                });
+            }
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>

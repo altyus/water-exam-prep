@@ -1,0 +1,128 @@
+{
+  "certification": "California Wastewater Operator Grade 1",
+  "state": "California",
+  "level": "Grade 1",
+  "totalQuestions": 10,
+  "questions": [
+    {
+      "id": 1,
+      "question": "In the activated sludge process, what is the primary purpose of the aeration basin?",
+      "options": [
+        "Remove grit and sand from incoming wastewater",
+        "Provide oxygen to microorganisms that decompose organic matter",
+        "Separate solids from liquids through settling",
+        "Disinfect treated effluent before discharge"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The aeration basin supplies dissolved oxygen to aerobic microorganisms. These microbes consume organic matter in the wastewater, reducing BOD (biochemical oxygen demand). Without adequate aeration, treatment fails and water quality suffers."
+    },
+    {
+      "id": 2,
+      "question": "What does BOD (Biochemical Oxygen Demand) measure?",
+      "options": [
+        "The total amount of oxygen in the water",
+        "The amount of organic matter that can be decomposed by microorganisms",
+        "The pressure of oxygen dissolved in wastewater",
+        "The rate at which oxygen diffuses into the aeration basin"
+      ],
+      "correctAnswer": 1,
+      "explanation": "BOD measures the mass of oxygen required by microorganisms to decompose organic matter in wastewater over 5 days at 20°C. Higher BOD indicates more organic pollution. Typical raw sewage has BOD of 200-300 mg/L."
+    },
+    {
+      "id": 3,
+      "question": "Calculate the flow rate through a channel if 180,000 gallons pass through in 30 minutes.",
+      "options": [
+        "3,000 GPM",
+        "5,400 GPM",
+        "6,000 GPM",
+        "10,800 GPM"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Flow rate (GPM) = Total gallons ÷ Time in minutes. Flow = 180,000 gal ÷ 30 min = 6,000 GPM. This calculation is essential for monitoring treatment plant hydraulic capacity and compliance with design specifications."
+    },
+    {
+      "id": 4,
+      "question": "What is the primary purpose of the primary clarifier (settling tank) in a wastewater treatment plant?",
+      "options": [
+        "To provide oxygen for biological treatment",
+        "To remove grit and settle out easily settleable solids",
+        "To disinfect the wastewater with chlorine",
+        "To increase the pH of the wastewater"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The primary clarifier removes suspended solids and organic matter by gravity settling. Solids settle to the bottom to form sludge, while grease and oils float to the top. Typically removes 50-65% of suspended solids and 25-40% of BOD."
+    },
+    {
+      "id": 5,
+      "question": "In chlorination, what is the main reason for applying chlorine to treated wastewater?",
+      "options": [
+        "To increase the oxygen content of the water",
+        "To disinfect the water and kill pathogens",
+        "To adjust the pH of treated effluent",
+        "To remove remaining suspended solids"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Chlorination is the disinfection step that kills harmful bacteria, viruses, and protozoa before discharge. Free chlorine residual (typically 0.5-1.0 mg/L) must be maintained in the distribution system to prevent regrowth."
+    },
+    {
+      "id": 6,
+      "question": "What does a return activated sludge (RAS) pump do?",
+      "options": [
+        "Removes treated wastewater from the system",
+        "Returns settled microorganisms from the clarifier back to the aeration basin to maintain the biomass",
+        "Pumps raw wastewater to the treatment plant",
+        "Disposes of excess sludge to a landfill"
+      ],
+      "correctAnswer": 1,
+      "explanation": "RAS pumps recirculate settled activated sludge (rich in microorganisms) from the secondary clarifier back to the aeration basin. This maintains the mixed liquor suspended solids (MLSS) concentration needed for effective treatment. Typical RAS rate is 25-50% of plant flow."
+    },
+    {
+      "id": 7,
+      "question": "A tank is 40 feet long, 30 feet wide, and contains water 8 feet deep. What is the volume in gallons? (1 cubic foot = 7.48 gallons)",
+      "options": [
+        "8,976 gallons",
+        "71,808 gallons",
+        "89,760 gallons",
+        "119,680 gallons"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Volume = Length × Width × Depth = 40 ft × 30 ft × 8 ft = 9,600 cubic feet. In gallons: 9,600 cu ft × 7.48 gal/cu ft = 71,808 gallons. Wait, let me recalculate: 40 × 30 × 8 = 9,600; 9,600 × 7.48 = 71,808. The correct answer is 71,808 gallons."
+    },
+    {
+      "id": 8,
+      "question": "What is the main purpose of sludge digestion in a treatment plant?",
+      "options": [
+        "To increase the volume of sludge for disposal",
+        "To stabilize organic matter and reduce volume, pathogens, and odor",
+        "To increase the nitrogen content of sludge",
+        "To remove grit from wastewater treatment"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Anaerobic digestion stabilizes sludge by converting organic matter to biogas (methane and CO2) and more stable end products. This reduces sludge volume by 40-50%, kills pathogens, and reduces odors. Biogas can be used for energy."
+    },
+    {
+      "id": 9,
+      "question": "According to California regulations, which of the following is NOT a primary responsibility of a Grade 1 wastewater operator?",
+      "options": [
+        "Monitoring and maintaining treatment processes",
+        "Maintaining safety protocols and equipment",
+        "Designing new treatment plants from scratch",
+        "Keeping operational records and logs"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Grade 1 operators manage day-to-day treatment operations, safety, and record-keeping. Designing treatment plants is an engineering responsibility, not an operator responsibility. Operators follow designs and standard procedures established by engineers and management."
+    },
+    {
+      "id": 10,
+      "question": "What is the purpose of the secondary clarifier in the activated sludge process?",
+      "options": [
+        "To provide aeration for microorganisms",
+        "To separate settled sludge from treated water and allow water discharge",
+        "To add chlorine for disinfection",
+        "To remove grit from incoming wastewater"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The secondary clarifier removes microorganisms (activated sludge) from treated water by settling. The clarified effluent (overflow) goes to disinfection and discharge, while settled sludge (underflow) returns to the aeration basin as RAS or is removed as waste sludge."
+    }
+  ]
+}
